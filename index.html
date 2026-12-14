@@ -2,6 +2,47 @@
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Autêntico Calculadora Pro</title>
 <style>
 :root{--b:#1265c8;--n:#10345f;--p:#eaf3ff;--bg:#f4f7fb;--ink:#172b45;--muted:#687b92;--line:#dce5ef}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,Arial}header{background:linear-gradient(120deg,#0c3970,#1675d1);color:white;padding:20px max(18px,calc((100% - 1180px)/2);display:flex;justify-content:space-between;align-items:center}.brand{font-weight:850;letter-spacing:.08em;font-size:20px}.brand small{display:block;font-size:10px;letter-spacing:.18em}main{max-width:1180px;margin:26px auto;padding:0 18px}h1{font-size:27px;margin:0}h2{font-size:18px;margin:0 0 16px}.muted,.note{color:var(--muted)}.tabs{display:flex;gap:8px;margin:18px 0;flex-wrap:wrap}.tab,.btn{border:0;border-radius:10px;padding:11px 16px;font-weight:700;cursor:pointer}.tab{background:white;color:var(--muted);border:1px solid var(--line)}.tab.active,.btn{background:var(--b);color:white}.btn.secondary{background:var(--p);color:var(--n)}.layout{display:grid;grid-template-columns:1.3fr .8fr;gap:18px}.card{background:white;border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:0 5px 20px #18395b0a}.fields{display:grid;grid-template-columns:1fr 1fr;gap:13px}.field{display:grid;gap:6px}.full{grid-column:1/-1}label{font-size:12px;color:var(--muted);font-weight:700}input,select{width:100%;padding:11px;border:1px solid var(--line);border-radius:9px;font:inherit;color:var(--ink);background:white}.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:17px}.result{background:linear-gradient(145deg,#0f427e,#1475d2);color:white;border-radius:14px;padding:19px}.price{font-size:34px;font-weight:850;margin:4px 0 12px}.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}.stat{background:#ffffff1c;border-radius:10px;padding:10px}.stat b{display:block;font-size:17px}.stat span{font-size:11px}.summary{display:grid;gap:10px;margin-top:16px}.note{font-size:12px;margin-top:12px}.hidden{display:none!important}.tablewrap{overflow:auto}table{width:100%;border-collapse:collapse;font-size:13px}td,th{text-align:left;padding:10px 7px;border-bottom:1px solid var(--line);white-space:nowrap}th{color:var(--muted);font-size:11px}.empty{text-align:center;padding:22px;color:var(--muted)}.pill{background:#dcecff;color:#174a82;padding:4px 9px;border-radius:20px;font-size:11px;font-weight:750}@media(max-width:760px){.layout{grid-template-columns:1fr}.fields{grid-template-columns:1fr}.full{grid-column:auto}header{padding:16px}h1{font-size:23px}.card{padding:16px}}@media print{header,.tabs,.actions{display:none!important}body{background:white}main{margin:0}.layout{grid-template-columns:1fr 1fr}.card{box-shadow:none}}
+
+/* AUTÊNTICO PRO — visual renovado */
+:root{--b:#1769d2;--n:#102b50;--p:#eaf3ff;--bg:#f3f6fb;--ink:#17263d;--muted:#718096;--line:#e2e9f2}
+body{font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;background:radial-gradient(ellipse at 12% 0%,#e4efff 0,transparent 34%),#f4f7fc;color:var(--ink)}
+header{background:linear-gradient(115deg,#0b2344 0%,#104b91 58%,#1976df 100%);padding:22px max(20px,calc((100% - 1220px)/2));min-height:94px;box-shadow:0 8px 28px #123e7025}
+.brand{font-size:22px;letter-spacing:.12em}.brand small{font-size:10px;letter-spacing:.2em;color:#c9def8;margin-top:4px}
+header .pill{background:#ffffff1c;color:#eaf4ff;border:1px solid #ffffff35;padding:7px 12px}
+main{max-width:1220px;margin:34px auto;padding:0 22px}
+h1{font-size:30px;letter-spacing:-.8px;font-weight:800;color:#132b4b}
+main>p.muted{font-size:14px;margin:7px 0 22px}
+.tabs{gap:9px;margin:22px 0 20px}
+.tab{border:1px solid #e1e8f1;background:#fff;color:#60728a;padding:12px 18px;border-radius:11px;box-shadow:0 2px 8px #17385d08;transition:.18s}
+.tab:hover{border-color:#9fc5f3;color:#155bb0}.tab.active{background:#1769d2;color:white;border-color:#1769d2;box-shadow:0 7px 16px #1769d233}
+.layout{grid-template-columns:minmax(0,1.45fr) minmax(300px,.8fr);gap:22px;align-items:start}
+.card{border:1px solid #e5ebf3;border-radius:19px;padding:24px;box-shadow:0 10px 32px #1c3b620c;background:#fff}
+.card h2{font-size:17px;color:#183454;letter-spacing:-.25px;margin-bottom:20px}
+.fields{gap:16px 14px}
+label{font-size:10px;letter-spacing:.075em;color:#71839a;font-weight:800}
+input,select{min-height:45px;padding:11px 13px;border:1px solid #dce5f0;border-radius:10px;background:#fbfcfe;color:#1a2d47;transition:.18s}
+input:focus,select:focus{outline:none;border-color:#5b9ce9;box-shadow:0 0 0 3px #1769d21a;background:white}
+.actions{gap:10px;margin-top:22px}
+.btn{border-radius:10px;padding:12px 17px;background:linear-gradient(135deg,#1769d2,#0e56b5);box-shadow:0 5px 13px #1769d226;transition:.18s}
+.btn:hover{transform:translateY(-1px);box-shadow:0 8px 18px #1769d233}
+.btn.secondary{background:#eef5ff;color:#1556a2;border:1px solid #d8e8fb;box-shadow:none}
+.result{background:linear-gradient(145deg,#0b2b52 0%,#1256a4 62%,#1c78dc 100%);border-radius:17px;padding:23px;box-shadow:0 12px 24px #104b9126;position:relative;overflow:hidden}
+.result:after{content:"";position:absolute;width:180px;height:180px;border:1px solid #ffffff20;border-radius:50%;right:-70px;top:-85px;box-shadow:0 0 0 22px #ffffff08,0 0 0 44px #ffffff06}
+.result small{font-weight:800;letter-spacing:.11em;color:#c9def7;font-size:10px}
+.price{font-size:38px;letter-spacing:-1.4px;margin:8px 0 17px}
+.stats{gap:10px}.stat{background:#ffffff18;border:1px solid #ffffff1b;padding:12px;border-radius:12px;backdrop-filter:blur(5px)}
+.stat span{color:#d5e6fa;font-size:11px}.stat b{font-size:18px;margin-top:3px}
+.summary{gap:0;margin-top:18px}
+.summary>div{padding:13px 2px;border-bottom:1px solid #edf1f6}
+.summary>div:last-child{border:0}
+.summary b{display:inline-block;margin-top:4px;color:#1b3555;font-size:15px}
+.note{font-size:11px;line-height:1.6;color:#8795a8}
+.tablewrap{border:1px solid #e8edf4;border-radius:12px}
+td,th{padding:13px 10px}th{background:#f7f9fc;color:#71839a}
+.empty{padding:35px}
+@media(max-width:760px){header{padding:17px 18px;min-height:80px}main{margin:24px auto;padding:0 14px}h1{font-size:25px}.layout{grid-template-columns:1fr}.card{padding:18px}.price{font-size:34px}}
+@media print{header{background:#fff;color:#111;box-shadow:none}body{background:#fff}main{max-width:none}.card{border:1px solid #ddd}}
+
 </style></head><body>
 <header><div class="brand">AUTÊNTICO<small>CALCULADORA PRO • COMUNICAÇÃO VISUAL</small></div><span class="pill">PRECIFICAÇÃO</span></header>
 <main><h1>Calculadora de preços</h1><p class="muted">Calcule custo, desperdício, despesas e lucro estimado.</p>
