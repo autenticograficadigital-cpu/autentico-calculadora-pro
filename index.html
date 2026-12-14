@@ -1,76 +1,91 @@
 <!doctype html>
-<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Autêntico Calculadora Pro</title>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Autêntico Calculadora Pro</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--b:#1265c8;--n:#10345f;--p:#eaf3ff;--bg:#f4f7fb;--ink:#172b45;--muted:#687b92;--line:#dce5ef}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,Arial}header{background:linear-gradient(120deg,#0c3970,#1675d1);color:white;padding:20px max(18px,calc((100% - 1180px)/2);display:flex;justify-content:space-between;align-items:center}.brand{font-weight:850;letter-spacing:.08em;font-size:20px}.brand small{display:block;font-size:10px;letter-spacing:.18em}main{max-width:1180px;margin:26px auto;padding:0 18px}h1{font-size:27px;margin:0}h2{font-size:18px;margin:0 0 16px}.muted,.note{color:var(--muted)}.tabs{display:flex;gap:8px;margin:18px 0;flex-wrap:wrap}.tab,.btn{border:0;border-radius:10px;padding:11px 16px;font-weight:700;cursor:pointer}.tab{background:white;color:var(--muted);border:1px solid var(--line)}.tab.active,.btn{background:var(--b);color:white}.btn.secondary{background:var(--p);color:var(--n)}.layout{display:grid;grid-template-columns:1.3fr .8fr;gap:18px}.card{background:white;border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:0 5px 20px #18395b0a}.fields{display:grid;grid-template-columns:1fr 1fr;gap:13px}.field{display:grid;gap:6px}.full{grid-column:1/-1}label{font-size:12px;color:var(--muted);font-weight:700}input,select{width:100%;padding:11px;border:1px solid var(--line);border-radius:9px;font:inherit;color:var(--ink);background:white}.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:17px}.result{background:linear-gradient(145deg,#0f427e,#1475d2);color:white;border-radius:14px;padding:19px}.price{font-size:34px;font-weight:850;margin:4px 0 12px}.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}.stat{background:#ffffff1c;border-radius:10px;padding:10px}.stat b{display:block;font-size:17px}.stat span{font-size:11px}.summary{display:grid;gap:10px;margin-top:16px}.note{font-size:12px;margin-top:12px}.hidden{display:none!important}.tablewrap{overflow:auto}table{width:100%;border-collapse:collapse;font-size:13px}td,th{text-align:left;padding:10px 7px;border-bottom:1px solid var(--line);white-space:nowrap}th{color:var(--muted);font-size:11px}.empty{text-align:center;padding:22px;color:var(--muted)}.pill{background:#dcecff;color:#174a82;padding:4px 9px;border-radius:20px;font-size:11px;font-weight:750}@media(max-width:760px){.layout{grid-template-columns:1fr}.fields{grid-template-columns:1fr}.full{grid-column:auto}header{padding:16px}h1{font-size:23px}.card{padding:16px}}@media print{header,.tabs,.actions{display:none!important}body{background:white}main{margin:0}.layout{grid-template-columns:1fr 1fr}.card{box-shadow:none}}
-
-/* AUTÊNTICO PRO — visual renovado */
-:root{--b:#1769d2;--n:#102b50;--p:#eaf3ff;--bg:#f3f6fb;--ink:#17263d;--muted:#718096;--line:#e2e9f2}
-body{font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;background:radial-gradient(ellipse at 12% 0%,#e4efff 0,transparent 34%),#f4f7fc;color:var(--ink)}
-header{background:linear-gradient(115deg,#0b2344 0%,#104b91 58%,#1976df 100%);padding:22px max(20px,calc((100% - 1220px)/2));min-height:94px;box-shadow:0 8px 28px #123e7025}
-.brand{font-size:22px;letter-spacing:.12em}.brand small{font-size:10px;letter-spacing:.2em;color:#c9def8;margin-top:4px}
-header .pill{background:#ffffff1c;color:#eaf4ff;border:1px solid #ffffff35;padding:7px 12px}
-main{max-width:1220px;margin:34px auto;padding:0 22px}
-h1{font-size:30px;letter-spacing:-.8px;font-weight:800;color:#132b4b}
-main>p.muted{font-size:14px;margin:7px 0 22px}
-.tabs{gap:9px;margin:22px 0 20px}
-.tab{border:1px solid #e1e8f1;background:#fff;color:#60728a;padding:12px 18px;border-radius:11px;box-shadow:0 2px 8px #17385d08;transition:.18s}
-.tab:hover{border-color:#9fc5f3;color:#155bb0}.tab.active{background:#1769d2;color:white;border-color:#1769d2;box-shadow:0 7px 16px #1769d233}
-.layout{grid-template-columns:minmax(0,1.45fr) minmax(300px,.8fr);gap:22px;align-items:start}
-.card{border:1px solid #e5ebf3;border-radius:19px;padding:24px;box-shadow:0 10px 32px #1c3b620c;background:#fff}
-.card h2{font-size:17px;color:#183454;letter-spacing:-.25px;margin-bottom:20px}
-.fields{gap:16px 14px}
-label{font-size:10px;letter-spacing:.075em;color:#71839a;font-weight:800}
-input,select{min-height:45px;padding:11px 13px;border:1px solid #dce5f0;border-radius:10px;background:#fbfcfe;color:#1a2d47;transition:.18s}
-input:focus,select:focus{outline:none;border-color:#5b9ce9;box-shadow:0 0 0 3px #1769d21a;background:white}
-.actions{gap:10px;margin-top:22px}
-.btn{border-radius:10px;padding:12px 17px;background:linear-gradient(135deg,#1769d2,#0e56b5);box-shadow:0 5px 13px #1769d226;transition:.18s}
-.btn:hover{transform:translateY(-1px);box-shadow:0 8px 18px #1769d233}
-.btn.secondary{background:#eef5ff;color:#1556a2;border:1px solid #d8e8fb;box-shadow:none}
-.result{background:linear-gradient(145deg,#0b2b52 0%,#1256a4 62%,#1c78dc 100%);border-radius:17px;padding:23px;box-shadow:0 12px 24px #104b9126;position:relative;overflow:hidden}
-.result:after{content:"";position:absolute;width:180px;height:180px;border:1px solid #ffffff20;border-radius:50%;right:-70px;top:-85px;box-shadow:0 0 0 22px #ffffff08,0 0 0 44px #ffffff06}
-.result small{font-weight:800;letter-spacing:.11em;color:#c9def7;font-size:10px}
-.price{font-size:38px;letter-spacing:-1.4px;margin:8px 0 17px}
-.stats{gap:10px}.stat{background:#ffffff18;border:1px solid #ffffff1b;padding:12px;border-radius:12px;backdrop-filter:blur(5px)}
-.stat span{color:#d5e6fa;font-size:11px}.stat b{font-size:18px;margin-top:3px}
-.summary{gap:0;margin-top:18px}
-.summary>div{padding:13px 2px;border-bottom:1px solid #edf1f6}
-.summary>div:last-child{border:0}
-.summary b{display:inline-block;margin-top:4px;color:#1b3555;font-size:15px}
-.note{font-size:11px;line-height:1.6;color:#8795a8}
-.tablewrap{border:1px solid #e8edf4;border-radius:12px}
-td,th{padding:13px 10px}th{background:#f7f9fc;color:#71839a}
-.empty{padding:35px}
-@media(max-width:760px){header{padding:17px 18px;min-height:80px}main{margin:24px auto;padding:0 14px}h1{font-size:25px}.layout{grid-template-columns:1fr}.card{padding:18px}.price{font-size:34px}}
-@media print{header{background:#fff;color:#111;box-shadow:none}body{background:#fff}main{max-width:none}.card{border:1px solid #ddd}}
-
-</style></head><body>
-<header><div class="brand">AUTÊNTICO<small>CALCULADORA PRO • COMUNICAÇÃO VISUAL</small></div><span class="pill">PRECIFICAÇÃO</span></header>
-<main><h1>Calculadora de preços</h1><p class="muted">Calcule custo, desperdício, despesas e lucro estimado.</p>
-<nav class="tabs"><button class="tab active" data-tab="calc">Calculadora</button><button class="tab" data-tab="history">Orçamentos salvos</button><button class="tab" data-tab="help">Como calcular</button></nav>
-<section id="calc" class="panel"><div class="layout"><div class="card"><h2>Dados do orçamento</h2><div class="fields">
-<div class="field full"><label>CLIENTE (OPCIONAL)</label><input id="client" placeholder="Nome do cliente"></div>
-<div class="field"><label>PRODUTO</label><select id="product"><option>Banner / Lona</option><option>Adesivo</option><option>Envelopamento</option><option>Placa em PVC expandido</option><option>Placa em ACM</option><option>Fachada / Letreiro</option><option>Impressão em papel</option><option>Imã personalizado</option><option>Chaveiro / Brinde</option><option>Recorte eletrônico</option><option>Corte e gravação a laser</option><option>Outro serviço</option></select></div>
-<div class="field"><label>CÁLCULO</label><select id="basis"><option value="area">Por metro quadrado (m²)</option><option value="unit">Por unidade</option></select></div>
-<div class="field"><label>LARGURA (m)</label><input id="width" type="number" min="0" step=".01" value="1"></div><div class="field"><label>ALTURA (m)</label><input id="height" type="number" min="0" step=".01" value="1"></div>
-<div class="field"><label>MATERIAL (R$ / m² ou unidade)</label><input id="material" type="number" min="0" step=".01" value="25"></div><div class="field"><label>DESPERDÍCIO (%)</label><input id="waste" type="number" min="0" step=".1" value="5"></div>
-<div class="field"><label>ACABAMENTO (R$ / peça)</label><input id="finish" type="number" min="0" step=".01" value="5"></div><div class="field"><label>MÃO DE OBRA (R$ / peça)</label><input id="labor" type="number" min="0" step=".01" value="10"></div>
-<div class="field"><label>INSTALAÇÃO / FRETE (R$ / peça)</label><input id="install" type="number" min="0" step=".01" value="0"></div><div class="field"><label>OUTROS CUSTOS (R$ / peça)</label><input id="other" type="number" min="0" step=".01" value="0"></div>
-<div class="field"><label>QUANTIDADE</label><input id="qty" type="number" min="1" step="1" value="1"></div><div class="field"><label>DESPESAS / IMPOSTOS (%)</label><input id="expenses" type="number" min="0" step=".1" value="0"></div>
-<div class="field"><label>ACRÉSCIMO SOBRE O CUSTO (%)</label><input id="markup" type="number" min="0" step=".1" value="100"></div><div class="field"><label>DESCONTO TOTAL (R$)</label><input id="discount" type="number" min="0" step=".01" value="0"></div>
-</div><div class="actions"><button class="btn" id="save">Salvar orçamento</button><button class="btn secondary" id="reset">Limpar</button><button class="btn secondary" id="print">Imprimir / PDF</button></div><p class="note">O custo do material é calculado por área ou por unidade, conforme a opção escolhida. Despesas/impostos são adicionados antes do acréscimo.</p></div>
-<aside class="card"><h2>Resumo do orçamento</h2><div class="result"><small>PREÇO TOTAL SUGERIDO</small><div class="price" id="sale">R$ 0,00</div><div class="stats"><div class="stat"><span>Custo total</span><b id="cost">R$ 0,00</b></div><div class="stat"><span>Lucro estimado</span><b id="profit">R$ 0,00</b></div></div></div><div class="summary"><div><label>ÁREA POR PEÇA</label><br><b id="area">1,00 m²</b></div><div><label>CUSTO UNITÁRIO</label><br><b id="unitcost">R$ 0,00</b></div><div><label>PREÇO UNITÁRIO</label><br><b id="unitprice">R$ 0,00</b></div><div><label>DESPESAS / IMPOSTOS</label><br><b id="expensevalue">R$ 0,00</b></div></div><p class="note" id="formula"></p></aside></div></section>
-<section id="history" class="panel hidden"><div class="card"><h2>Histórico de orçamentos</h2><div id="historyTable" class="tablewrap"></div><p class="note">Nesta primeira versão, os registros ficam somente neste navegador. Login e compartilhamento entre funcionários serão implementados na próxima etapa.</p></div></section>
-<section id="help" class="panel hidden"><div class="card"><h2>Como usar</h2><ol><li>Escolha o produto e a forma de cálculo.</li><li>Informe medidas e custo do material.</li><li>Inclua desperdício, acabamento, mão de obra, instalação e outros custos.</li><li>Informe despesas/impostos e acréscimo desejado.</li><li>Confira preço sugerido e lucro estimado.</li></ol><p class="note">Acréscimo sobre custo não é a mesma coisa que margem líquida sobre o preço final. Ajuste os percentuais conforme seus custos reais.</p></div></section>
+:root{--blue:#155fc0;--deep:#102c50;--sky:#eaf3ff;--ink:#1a2b43;--muted:#718198;--line:#e3eaf3;--bg:#f5f8fc;--white:#fff;--pink:#eaf3ff;--shadow:0 12px 32px #193c6610}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(180deg,#f8fbff,#f1f5fa);font:14px/1.5 Inter,Arial,sans-serif;color:var(--ink)}
+header{height:82px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 max(22px,calc((100% - 1180px)/2));}
+.brand{display:flex;align-items:center;gap:12px}.mark{width:42px;height:42px;border-radius:12px;background:linear-gradient(135deg,#0e3c78,#2380e4);display:grid;place-items:center;color:#fff;font-weight:800;font-size:18px;box-shadow:0 6px 15px #1769d233}.brand b{font-size:17px;letter-spacing:.09em;color:#12345d}.brand small{display:block;color:#8292a8;font-size:9px;letter-spacing:.16em;font-weight:700}.header-tag{border:1px solid #d9e8fb;background:#f2f7ff;color:#1559a8;border-radius:30px;padding:8px 13px;font-size:11px;font-weight:800;letter-spacing:.06em}
+main{max-width:1180px;margin:35px auto;padding:0 20px}.intro{margin-bottom:23px}.eyebrow{color:#1766c2;font-weight:800;font-size:10px;letter-spacing:.14em;text-transform:uppercase}.intro h1{font-size:29px;letter-spacing:-.9px;margin:5px 0;color:#142e50}.intro p{margin:0;color:var(--muted);font-size:13px}
+.tabs{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:20px}.tab{border:1px solid var(--line);background:white;color:#64758d;border-radius:10px;padding:11px 16px;font:700 12px Inter;cursor:pointer}.tab.active{background:var(--blue);color:white;border-color:var(--blue);box-shadow:0 6px 15px #155fc033}
+.columns{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(330px,.95fr);gap:20px;align-items:start}.card{background:#fff;border:1px solid var(--line);border-radius:17px;padding:22px;box-shadow:var(--shadow)}.card h2{font-size:16px;margin:0 0 18px;color:#18385f;display:flex;align-items:center;gap:9px}.ico{width:27px;height:27px;border-radius:8px;background:#eaf3ff;color:#1765c5;display:grid;place-items:center;font-size:14px}
+.field-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.field{display:grid;gap:6px}.field.full{grid-column:1/-1}label{font-size:10px;letter-spacing:.06em;font-weight:800;color:#73849a;text-transform:uppercase}input,select,textarea{width:100%;min-height:43px;border:1px solid #dfe7f0;border-radius:9px;padding:10px 12px;background:#fbfcfe;color:#1b2e49;font:13px Inter;outline:none}textarea{min-height:88px;resize:vertical}input:focus,select:focus,textarea:focus{border-color:#5b9ce8;box-shadow:0 0 0 3px #1769d21a;background:#fff}.hint{font-size:10px;color:#8997a9;margin-top:-2px}
+.calc-result{margin-top:17px;padding:18px;border-radius:14px;background:linear-gradient(135deg,#0d315c,#155cae 70%,#237ce0);color:white}.result-label{font-size:10px;font-weight:800;letter-spacing:.12em;color:#cfe2fa}.amount{font-size:35px;font-weight:800;letter-spacing:-1px;margin:3px 0 14px}.result-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}.result-item{padding:10px 12px;border-radius:10px;background:#ffffff18;border:1px solid #ffffff1b}.result-item span{display:block;font-size:10px;color:#d4e5f8}.result-item b{font-size:15px}.calc-note{font-size:10px;color:#8192a7;margin:12px 0 0}
+.btn{border:0;border-radius:10px;padding:13px 16px;background:linear-gradient(135deg,#1769d2,#1055b2);color:#fff;font:700 12px Inter;cursor:pointer;box-shadow:0 6px 14px #1769d226}.btn:hover{filter:brightness(1.04);transform:translateY(-1px)}.btn.light{background:#edf5ff;color:#1558a8;box-shadow:none;border:1px solid #d9e8fb}.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:16px}.send{width:100%;margin-top:14px}.success{display:none;margin-top:10px;padding:10px;border-radius:9px;background:#eaf8f0;color:#177245;font-size:12px}
+.panel{display:none}.panel.active{display:block}
+.price-config{padding:12px;background:#f6f9fd;border:1px solid #e6edf5;border-radius:11px;margin-top:14px}.price-config summary{font-size:11px;color:#31577f;font-weight:800;cursor:pointer}.price-config .field-grid{margin-top:12px}
+.three-d{display:grid;gap:15px}.subcard{border:1px solid #e5ebf3;border-radius:13px;padding:16px}.subhead{font-size:12px;font-weight:800;color:#1d4778;margin-bottom:12px}.three-d .field-grid{gap:12px}.three-d input,.three-d select{min-height:41px}.three-d .calc-result{margin-top:0}
+.quote-lines{display:grid;gap:8px;margin:12px 0}.quote-line{display:flex;justify-content:space-between;gap:12px;font-size:12px;color:#d9e8f8}.quote-line strong{color:#fff}
+footer{text-align:center;color:#9aa7b7;font-size:10px;padding:30px 15px 25px}
+@media(max-width:820px){.columns{grid-template-columns:1fr}header{padding:0 17px}main{margin:25px auto;padding:0 14px}.intro h1{font-size:25px}}
+@media(max-width:480px){.field-grid{grid-template-columns:1fr}.field.full{grid-column:auto}.card{padding:17px}.amount{font-size:31px}.header-tag{font-size:9px;padding:7px 9px}.brand b{font-size:15px}}
+</style>
+</head>
+<body>
+<header><div class="brand"><div class="mark">A</div><div><b>AUTÊNTICO</b><small>CALCULADORA PRO • COMUNICAÇÃO VISUAL</small></div></div><div class="header-tag">ORÇAMENTO INTELIGENTE</div></header>
+<main>
+<div class="intro"><div class="eyebrow">Ferramenta de precificação</div><h1>Monte seu orçamento</h1><p>Calcule seus serviços e prepare uma solicitação de orçamento de forma rápida.</p></div>
+<nav class="tabs"><button class="tab active" data-panel="visual">Comunicação visual</button><button class="tab" data-panel="print3d">Impressão 3D</button></nav>
+<section class="panel active" id="visual">
+<div class="columns">
+<div class="card"><h2><span class="ico">▦</span> Calculadora</h2>
+<div class="field-grid">
+<div class="field full"><label>Produto / serviço</label><select id="service"><option value="Adesivo em vinil">Adesivo em vinil — R$ 80,00/m²</option><option>Banner</option><option>Lona</option><option>Fachada</option><option>Placa em PVC</option><option>Placa em ACM</option></select></div>
+<div class="field"><label>Largura (cm)</label><input id="w" type="number" min="0" step="0.1" placeholder="Ex.: 150"></div>
+<div class="field"><label>Altura (cm)</label><input id="h" type="number" min="0" step="0.1" placeholder="Ex.: 100"></div>
+<div class="field full"><label>Quantidade</label><input id="qty" type="number" min="1" step="1" value="1"></div>
+<div class="field full"><label>Preço por m² (R$)</label><input id="sqm" type="number" min="0" step=".01" value="80"><span class="hint">Adesivo começa em R$ 80,00/m². Nos outros serviços, informe seu preço.</span></div>
+</div>
+<div class="calc-result"><div class="result-label">VALOR ESTIMADO DO SERVIÇO</div><div class="amount" id="visualTotal">R$ 0,00</div><div class="result-grid"><div class="result-item"><span>Área por peça</span><b id="area">0,00 m²</b></div><div class="result-item"><span>Preço por peça</span><b id="visualUnit">R$ 0,00</b></div></div></div>
+<p class="calc-note">O valor é calculado pela área total multiplicada pelo preço por m² e pela quantidade. Ajuste o preço conforme material e acabamento.</p>
+</div>
+<div class="card"><h2><span class="ico">✉</span> Solicitar orçamento</h2>
+<div class="field-grid">
+<div class="field full"><label>Nome completo *</label><input id="name" placeholder="Seu nome"></div>
+<div class="field full"><label>E-mail *</label><input id="email" type="email" placeholder="seu@email.com"></div>
+<div class="field full"><label>WhatsApp</label><input id="phone" type="tel" placeholder="(99) 99999-9999"></div>
+<div class="field full"><label>Descrição do projeto</label><textarea id="details" placeholder="Descreva seu projeto, material, prazo, acabamento..."></textarea></div>
+</div>
+<button class="btn send" id="sendVisual">➤ Enviar orçamento</button><div class="success" id="visualMsg">Solicitação preparada! O WhatsApp será aberto com os detalhes do orçamento.</div>
+<p class="calc-note">Preencha seus dados para preparar a mensagem de orçamento.</p>
+</div>
+</div>
+</section>
+<section class="panel" id="print3d">
+<div class="columns">
+<div class="card"><h2><span class="ico">▣</span> Calculadora de impressão 3D</h2>
+<div class="three-d">
+<div class="subcard"><div class="subhead">🧵 Filamento</div><div class="field-grid"><div class="field"><label>Preço do rolo (R$ / kg)</label><input id="spool" type="number" min="0" step=".01" value="80"></div><div class="field"><label>Filamento usado (gramas)</label><input id="grams" type="number" min="0" step=".1" placeholder="Ex.: 120"></div></div><p class="hint">Informe o valor pago pelo rolo e o peso usado na peça.</p></div>
+<div class="subcard"><div class="subhead">⚡ Impressora e energia</div><div class="field-grid"><div class="field"><label>Consumo da impressora (kW)</label><input id="power" type="number" min="0" step=".01" value=".12"></div><div class="field"><label>Valor do kWh (R$)</label><input id="kwh" type="number" min="0" step=".01" value="1"></div><div class="field"><label>Horas de impressão</label><input id="hours" type="number" min="0" step=".1" placeholder="Ex.: 5"></div><div class="field"><label>Minutos adicionais</label><input id="minutes" type="number" min="0" max="59" step="1" value="0"></div></div></div>
+<div class="subcard"><div class="subhead">🛠️ Custo fixo e mão de obra</div><div class="field-grid"><div class="field"><label>Custos fixos (R$)</label><input id="fixed" type="number" min="0" step=".01" value="0"></div><div class="field"><label>Mão de obra (R$)</label><input id="labor3d" type="number" min="0" step=".01" value="0"></div><div class="field full"><label>Margem de acréscimo (%)</label><input id="margin3d" type="number" min="0" step=".1" value="100"></div></div></div>
+<div class="calc-result"><div class="result-label">PREÇO DE VENDA SUGERIDO</div><div class="amount" id="price3d">R$ 0,00</div><div class="quote-lines"><div class="quote-line"><span>Custo do filamento</span><strong id="filamentCost">R$ 0,00</strong></div><div class="quote-line"><span>Custo de energia</span><strong id="energyCost">R$ 0,00</strong></div><div class="quote-line"><span>Custos fixos</span><strong id="fixedCost">R$ 0,00</strong></div><div class="quote-line"><span>Mão de obra</span><strong id="laborCost">R$ 0,00</strong></div><div class="quote-line"><span>Custo total</span><strong id="totalCost">R$ 0,00</strong></div></div><div class="result-grid"><div class="result-item"><span>Custo por grama</span><b id="gramCost">R$ 0,00</b></div><div class="result-item"><span>Custo por hora</span><b id="hourCost">R$ 0,00</b></div></div></div>
+<p class="calc-note">Energia = consumo em kW × tempo em horas × tarifa do kWh. O preço sugerido aplica o acréscimo informado sobre o custo total.</p>
+</div></div>
+<div class="card"><h2><span class="ico">✉</span> Solicitar orçamento 3D</h2><div class="field-grid">
+<div class="field full"><label>Nome completo *</label><input id="name3d" placeholder="Seu nome"></div>
+<div class="field full"><label>E-mail *</label><input id="email3d" type="email" placeholder="seu@email.com"></div>
+<div class="field full"><label>WhatsApp</label><input id="phone3d" type="tel" placeholder="(99) 99999-9999"></div>
+<div class="field full"><label>Descrição da peça</label><textarea id="details3d" placeholder="Descreva a peça, tamanho, cor, finalidade e prazo..."></textarea></div>
+</div><button class="btn send" id="send3d">➤ Enviar orçamento</button><div class="success" id="msg3d">Solicitação preparada! O WhatsApp será aberto com os detalhes do orçamento.</div><p class="calc-note">Anexe fotos ou arquivos STL diretamente na conversa do WhatsApp, se necessário.</p></div>
+</div>
+</section>
 </main>
+<footer>Autêntico Calculadora Pro • Comunicação Visual e Impressão 3D</footer>
 <script>
-const $=id=>document.getElementById(id),n=id=>Math.max(0,Number($(id).value)||0),br=v=>v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});let calc={};
-function update(){let q=Math.max(1,Math.floor(n('qty'))),a=n('width')*n('height'),m=$('basis').value==='area'?a*n('material'):n('material'),w=m*n('waste')/100,extras=n('finish')+n('labor')+n('install')+n('other'),uc=m+w+extras,base=uc*q,ex=base*n('expenses')/100,cost=base+ex,discount=Math.min(n('discount'),cost*(1+n('markup')/100)),sale=Math.max(0,cost*(1+n('markup')/100)-discount);calc={q,a,uc,cost,ex,sale,profit:sale-cost,product:$('product').value};$('sale').textContent=br(sale);$('cost').textContent=br(cost);$('profit').textContent=br(sale-cost);$('area').textContent=$('basis').value==='area'?a.toFixed(2)+' m²':'Por unidade';$('unitcost').textContent=br(uc);$('unitprice').textContent=br(sale/q);$('expensevalue').textContent=br(ex);$('formula').textContent='Despesas '+n('expenses')+'% • Acréscimo '+n('markup')+'% • Desconto '+br(discount)}
-document.querySelectorAll('input,select').forEach(x=>x.addEventListener('input',update));
-document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.panel').forEach(x=>x.classList.toggle('hidden',x.id!==b.dataset.tab));if(b.dataset.tab==='history')history()});
-function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function history(){let rows=JSON.parse(localStorage.getItem('autenticoQuotes')||'[]');$('historyTable').innerHTML=rows.length?'<table><thead><tr><th>Data</th><th>Cliente</th><th>Produto</th><th>Qtd.</th><th>Custo</th><th>Venda</th><th>Lucro</th><th></th></tr></thead><tbody>'+rows.map(x=>'<tr><td>'+esc(x.date)+'</td><td>'+esc(x.client||'—')+'</td><td>'+esc(x.product)+'</td><td>'+x.q+'</td><td>'+br(x.cost)+'</td><td>'+br(x.sale)+'</td><td>'+br(x.profit)+'</td><td><button class="btn secondary" onclick="del('+x.id+')">Excluir</button></td></tr>').join('')+'</tbody></table>':'<div class="empty">Nenhum orçamento salvo ainda.</div>'}
-window.del=id=>{localStorage.setItem('autenticoQuotes',JSON.stringify(JSON.parse(localStorage.getItem('autenticoQuotes')||'[]').filter(x=>x.id!==id)));history()};
-$('save').onclick=()=>{update();let rows=JSON.parse(localStorage.getItem('autenticoQuotes')||'[]');rows.unshift({...calc,id:Date.now(),date:new Date().toLocaleString('pt-BR'),client:$('client').value});localStorage.setItem('autenticoQuotes',JSON.stringify(rows));alert('Orçamento salvo neste navegador.')};
-$('reset').onclick=()=>{['client','width','height','material','waste','finish','labor','install','other','qty','expenses','markup','discount'].forEach((id,i)=>$(id).value=['','1','1','25','5','5','10','0','0','1','0','100','0'][i]);$('basis').value='area';$('product').selectedIndex=0;update()};
-$('print').onclick=()=>{update();window.print()};update();
-</script></body></html>
+const $=id=>document.getElementById(id), num=id=>Math.max(0,Number($(id).value)||0), money=v=>v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+function visualCalc(){const area=(num('w')/100)*(num('h')/100),q=Math.max(1,Math.floor(num('qty'))),unit=area*num('sqm'),total=unit*q;$('area').textContent=area.toFixed(2).replace('.',',')+' m²';$('visualUnit').textContent=money(unit);$('visualTotal').textContent=money(total);return {area,q,unit,total};}
+function threeCalc(){const filament=num('spool')/1000*num('grams'),hours=num('hours')+num('minutes')/60,energy=num('power')*hours*num('kwh'),fixed=num('fixed'),labor=num('labor3d'),cost=filament+energy+fixed+labor,price=cost*(1+num('margin3d')/100);$('filamentCost').textContent=money(filament);$('energyCost').textContent=money(energy);$('fixedCost').textContent=money(fixed);$('laborCost').textContent=money(labor);$('totalCost').textContent=money(cost);$('price3d').textContent=money(price);$('gramCost').textContent=money(num('grams')?filament/num('grams'):0);$('hourCost').textContent=money(hours?cost/hours:0);return {filament,energy,fixed,labor,cost,price,hours,grams:num('grams')};}
+$('service').addEventListener('change',()=>{if($('service').value==='Adesivo em vinil')$('sqm').value='80';});
+['w','h','qty','sqm'].forEach(id=>$(id).addEventListener('input',visualCalc));
+['spool','grams','power','kwh','hours','minutes','fixed','labor3d','margin3d'].forEach(id=>$(id).addEventListener('input',threeCalc));
+document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.panel').forEach(x=>x.classList.toggle('active',x.id===b.dataset.panel));}));
+function openWhatsApp(message){const url='https://wa.me/559870228824?text='+encodeURIComponent(message);window.open(url,'_blank','noopener');}
+$('sendVisual').onclick=()=>{const v=visualCalc(),name=$('name').value.trim(),email=$('email').value.trim();if(!name||!email){alert('Preencha nome e e-mail para continuar.');return;}const msg='Olá! Gostaria de solicitar um orçamento.\nNome: '+name+'\nE-mail: '+email+'\nWhatsApp: '+$('phone').value+'\nServiço: '+$('service').value+'\nMedidas: '+$('w').value+' x '+$('h').value+' cm\nQuantidade: '+v.q+'\nÁrea total: '+(v.area*v.q).toFixed(2)+' m²\nPreço estimado: '+money(v.total)+'\nDescrição: '+$('details').value;openWhatsApp(msg);$('visualMsg').style.display='block';};
+$('send3d').onclick=()=>{const v=threeCalc(),name=$('name3d').value.trim(),email=$('email3d').value.trim();if(!name||!email){alert('Preencha nome e e-mail para continuar.');return;}const msg='Olá! Gostaria de solicitar um orçamento de impressão 3D.\nNome: '+name+'\nE-mail: '+email+'\nWhatsApp: '+$('phone3d').value+'\nFilamento: '+$('grams').value+' g\nTempo: '+v.hours.toFixed(2)+' h\nCusto calculado: '+money(v.cost)+'\nPreço sugerido: '+money(v.price)+'\nDescrição: '+$('details3d').value;openWhatsApp(msg);$('msg3d').style.display='block';};
+visualCalc();threeCalc();
+</script>
+</body></html>
